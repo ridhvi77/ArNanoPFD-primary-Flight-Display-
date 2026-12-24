@@ -7,7 +7,7 @@ Adafruit_ST7735 lcd(10,9,8);
 constexpr uint8_t IMU=0x68;
 constexpr uint16_t SKY=0x24BF, EARTH=0x9AE5, WHITE=0xFFFF, BLACK=0;
 constexpr int L=8,R=119,T=24,B=125,CX=64,CY=75;
-// With sensor components up: +X toward nose, +Y toward left.
+
 float pitch,roll,yaw,levelP,levelR,bx,by,bz;
 uint32_t lastSample,lastDraw;
 int oldP=999,oldR=999,oldY=999;
@@ -98,7 +98,7 @@ void loop(){
   pitch=constrain(pitch+dt*(-gy*cr+gz*sr),-89.0f,89.0f);
   yaw=wrap(yaw-dt*turn/max(0.2f,cp));
   float mag=(float)v.ax*v.ax+(float)v.ay*v.ay+(float)v.az*v.az;
-  if(mag>193273528.0f && mag<386547057.0f){ // approximately 0.85–1.20 g
+  if(mag>193273528.0f && mag<386547057.0f){ 
     float k=dt/(0.45f+dt);
     roll=wrap(roll+k*wrap(accelRoll(v)-roll));
     pitch+=k*(accelPitch(v)-pitch);
