@@ -15,6 +15,3 @@ A USB-powered bench prototype that draws a moving artificial horizon from an MPU
 |---|---|
 | MPU-6050 | VIN → 5V, GND → GND, SDA → A4, SCL → A5 |
 | Adafruit TFT | VCC → 5V, GND → GND, SCK → D13, SDA → D11, TFT_CS → D10, RESET → D9, RESET → D8, LED → 5V |
-
-Leave unused pins open. **This 5V wiring is for the specified breakouts.** On a generic TFT, a pin marked LED is not necessarily equivalent to Adafruit LITE. Confirm the backlight voltage and current limiting, and verify that the signal pins tolerate the Nano's 5V logic. A 5V-compatible supply pin does not guarantee 5V-compatible signals.
-
